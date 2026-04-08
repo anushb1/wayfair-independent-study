@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "file": "categoryDim.csv",
+      "rows_out": 3
+    },
+    {
+      "file": "subCategoryDim.csv",
+      "rows_out": 17
+    },
+    {
+      "file": "productDim.csv",
+      "rows_out": 1894
+    },
+    {
+      "file": "customerDim.csv",
+      "rows_out": 793
+    },
+    {
+      "file": "segmentDim.csv",
+      "rows_out": 3
+    },
+    {
+      "file": "geographyDim.csv",
+      "rows_out": 632
+    },
+    {
+      "file": "cityDim.csv",
+      "rows_out": 604
+    },
+    {
+      "file": "stateDim.csv",
+      "rows_out": 49
+    },
+    {
+      "file": "countryDim.csv",
+      "rows_out": 1
+    },
+    {
+      "file": "regionDim.csv",
+      "rows_out": 4
+    },
+    {
+      "file": "orderDim.csv",
+      "rows_out": 5009,
+      "bad_order_dates": 0
+    },
+    {
+      "file": "shipModeDim.csv",
+      "rows_out": 4
+    }
+  ],
+  "fact_clean_stats": {
+    "kept": 23502,
+    "input": 23502
+  }
+}

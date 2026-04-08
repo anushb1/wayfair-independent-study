@@ -1,0 +1,19 @@
+Questions
+personnas
+understand the data
+
+imaginw you are from azure, aws or google cloud, you are a solutions engineer and you are given a task to design a solution for a company that wants to migrate to the cloud.
+how do you optimally design the infrastructure, see how you handle ETL and data warehousing.
+
+
+Document the design, what are the engineering consideration, size scale, growth, security handling, cost optimization, performance optimization, availability optimization, scalability optimization, maintainability optimization, security optimization, etc.
+this ia what i understand the scenario and this is how ill solve it, do as much as you can as code. Github , make a markdown as a design requirement.
+
+[A] DECIDING USECASE process:
+1) Understand all the dimension tables
+2) fact sales is the main fact table, can have aggregate fact tables. (understand this table fully, records, per month, per day -> understanding scale)
+3) Artificially restrict it to say that they have the tiniest VM. Use small database -> mySQL (think about this part)
+
+
+have cursor play a role of a client after scenario is decided. AB testing with agent.
+[B] try to decide where you want to work -> AWS or google (get this going).
