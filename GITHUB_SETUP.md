@@ -30,4 +30,5 @@ gh repo create YOUR_REPO_NAME --public --source=. --remote=origin --push
 ## After first push
 
 - Turn on **GitHub Pages** (optional) if you want the README browsable as a site.
-- Add a short **About** description: “Solutions-engineering scenario: star schema, cleaned fact table, MySQL DDL.”
+- Add a short **About** description: “Google Cloud SE scenario: star schema, cleaned fact table, MySQL DDL, GCP architecture.”  
+- Doc layout: **`README.md`** (overview), **`EXPLORATION.md`** (scenario + data), **`STEP_BY_STEP.md`** (lab). Role and scope: **`ROLE_AND_SCOPE.md`**.

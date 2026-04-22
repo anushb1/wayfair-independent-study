@@ -1,8 +1,10 @@
 Questions
+(See ROLE_AND_SCOPE.md + EXPLORATION.md in this folder: external Google Cloud Solutions Engineer; customer = fictional retailer; GCP-only architecture. README = overview; STEP_BY_STEP = lab only.)
+
 personnas
 understand the data
 
-imaginw you are from azure, aws or google cloud, you are a solutions engineer and you are given a task to design a solution for a company that wants to migrate to the cloud.
+imaginw you are from google cloud, you are a solutions engineer and you are given a task to design a solution for a company that wants to migrate to the cloud.
 how do you optimally design the infrastructure, see how you handle ETL and data warehousing.
 
 
@@ -16,4 +18,24 @@ this ia what i understand the scenario and this is how ill solve it, do as much 
 
 
 have cursor play a role of a client after scenario is decided. AB testing with agent.
-[B] try to decide where you want to work -> AWS or google (get this going).
+[B] Architecture cloud: Google Cloud only for this independent study (see ROLE_AND_SCOPE.md).
+
+9th April
+
+For cleaning: 
+Text fields super long or short 
+Local:
+SQL lite
+
+ Week 2: 
+Workshop with business analyst/data scientists
+what are some imp problems or challenges that they face (eg: shippping logistics for maersk - schedule cargo ships)
+Define the problem and KPI like time - for wayfair driving engagement.
+Warehouse to enable something - chatbot - basketing of common or sold together items 
+use sales transaction data - how do we set that up and make anther fact table 
+*Understand AI use in this*
+
+[Pre-sales: pilot or demo]
+
+Look for a presentation platform or event at the end
+Abstract for this project. Write it down so that you have agoal to work towards(end of the quartet) 

@@ -1,273 +1,98 @@
-# Independent study — exploration guide
+# Independent study — Google Cloud SE pilot for a fictional Wayfair-class retailer
 
-This folder bundles **Questions**, the **dataset** (CSV star schema), and **`0. erd.png`** (ERD, if present). Use this README as: **your role** (Solutions Engineer, pre- + post-sales), the **data-grounded scenario**, answers for **[A] / [B]**, and a **link library**.
+A **Google Cloud Solutions Engineer** independent study: take a retail **star-schema** dataset and drive it end-to-end through pre-sales discovery, a two-track workshop sequence (Business Analytics + Data Science), a **signed-off KPI contract**, a **ranked ML experiment backlog**, a **GCP reference architecture**, and a **pitch deck**.
 
----
-
-## Your prompt (from `Questions`, lines 11–20)
-
-**[A] DECIDING USECASE process:**
-
-1. Understand all the dimension tables  
-2. `factSales` is the main fact table; you can add aggregate fact tables. Understand records, per month, per day → **scale**  
-3. Artificial constraint: **tiniest VM**, small database → **MySQL** (justify tradeoffs)  
-
-Then: have Cursor play **client**; **A/B** ideas with the agent.
-
-**[B]** Decide **AWS or Google** for your story and **get it going**.
+**Read first:** [`ROLE_AND_SCOPE.md`](ROLE_AND_SCOPE.md) — external SE, fictional retailer as customer, **GCP only**.
 
 ---
 
-## Your project: you are the Solutions Engineer
+## The story arc (in the order it was built)
 
-**You** play the **Solutions Engineer** at a cloud provider (AWS, Google Cloud, or Azure). Your assignment is to **enact that role** across **pre-sales** and **post-sales**, using the CSVs as the **concrete problem**.
+1. **Role & data** — [`ROLE_AND_SCOPE.md`](ROLE_AND_SCOPE.md), [`EXPLORATION.md`](EXPLORATION.md).
+2. **Local lab** — [`STEP_BY_STEP.md`](STEP_BY_STEP.md): Docker MySQL → load star schema → run SQL.
+3. **Week-2 BA workshop** — [`workshops/01_BA_WORKSHOP_BRIEF.md`](workshops/01_BA_WORKSHOP_BRIEF.md) → [`workshops/02_BA_WORKSHOP_FINDINGS.md`](workshops/02_BA_WORKSHOP_FINDINGS.md) → signed-off [`workshops/03_PROBLEM_AND_KPIS.md`](workshops/03_PROBLEM_AND_KPIS.md).
+4. **Week-2 DS workshop** (parallel track) — [`workshops/04_DS_WORKSHOP_BRIEF.md`](workshops/04_DS_WORKSHOP_BRIEF.md) → [`workshops/05_DS_WORKSHOP_FINDINGS.md`](workshops/05_DS_WORKSHOP_FINDINGS.md) → committed [`workshops/06_ML_HYPOTHESES_AND_EXPERIMENTS.md`](workshops/06_ML_HYPOTHESES_AND_EXPERIMENTS.md).
+5. **GCP reference architecture** — [`docs/CLOUD_ARCHITECTURE.md`](docs/CLOUD_ARCHITECTURE.md): Cloud SQL pilot + BigQuery/BQML analytics, with every design choice traced back to a workshop finding.
+6. **Pitch** — [`docs/PITCH_DECK.md`](docs/PITCH_DECK.md): 12-slide narrative for the Director of Analytics.
 
-| Phase | What you deliver (examples) |
-|--------|---------------------------|
-| **Pre-sales** | Discovery notes, **architecture** (diagram + narrative), **ETL + warehouse path**, security/cost/ops tradeoffs, **pilot plan** (e.g. 90 days), maybe a short **PoC** story or SQL against this schema |
-| **Post-sales** | **Implementation guardrails**: runbooks, cutover checklist, **handoff** to their engineers or partners, **office hours** / design-review narrative, **success metrics** (SLA, data freshness, query patterns), what you’d verify **week 1 and week 4** after go-live |
-
-The **customer** is *not* you. In role-play (e.g. Cursor), make the **client** a **Director of Analytics**, **IT lead**, or **data platform owner** at the retailer below—they challenge your design; **you** respond as the SE.
-
----
-
-## Scenario + problem statement (Wayfair-style, grounded in *this* data)
-
-**Customer (fictional):** A large **home-goods e-commerce** company in the **Wayfair** category (furniture, décor, delivery-heavy orders).  
-**Data you have:** The CSVs in this folder are a **proxy** for their **order-line analytics** model—not real corporate data, but the **same logical shape** (star schema).
-
-**Situation:** They are **migrating analytics to the cloud**. Today, teams disagree on **revenue and margin**; reports are rebuilt from spreadsheets; **shipping and geography** views are fragile.
-
-**The problem you solve (tie directly to the files):**
-
-1. **One canonical model** — Unify reporting on **`factSales`** (~**23.5k** line rows) joined to **`orderDim`** (~**5k** orders) for **dates** (`ORDER_DATE`, `SHIP_DATE`) and **`shipModeDim`** for **how** orders ship.  
-2. **Trusted measures** — Standardize **definitions** of `SALES`, `PROFIT`, `DISCOUNT`, and `QUANTITY` at **line grain**; document **drill paths** through **`productDim`** → category/subcategory and **`customerDim`** / **`segmentDim`**.  
-3. **Geo performance** — Enable consistent **region / state / city** cuts via **`geographyDim`** and related dims (no more one-off filters).  
-4. **Scale story** — Argue **pilot** vs **production**: this extract fits **MySQL on a tiny VM** for the assignment; specify **when** aggregates (e.g. monthly-by-region) and **when** a **warehouse** win.  
-5. **Risk** — Call out **PII** in **`customerDim`**, **backup/DR**, **IAM**, and **cost** as you would in a real proposal.
-
-**Constraint (from your brief):** Phase 1 assumes the **smallest practical VM** and **MySQL**; your design must still show a **credible path** to object storage + **ETL** + eventual **warehouse**.
-
-**Success criteria (for your write-up):** agreed **revenue/profit** definitions, **refresh SLA** (e.g. daily batch), **PII** handling, **90-day pilot** scope, and **post-go-live** checks (freshness, failed-job alerts, who owns on-call).
-
-### Do the fields “match” Wayfair (or any big e-comm)?
-
-**Conceptually, yes**—this is the **shape** most retail / e-commerce analytics teams use:
-
-| Your CSV concept | Typical e-commerce / Wayfair-style meaning |
-|------------------|---------------------------------------------|
-| `factSales` (line grain, `SALES`, `QUANTITY`, `DISCOUNT`, `PROFIT`) | **Order line** economics—what finance and merchandising care about |
-| `orderDim` (`ORDER_DATE`, `SHIP_DATE`, ship mode) | **Order lifecycle** and **fulfillment** KPIs (critical when delivery is heavy) |
-| `productDim` + category / subcategory | **Catalog hierarchy** (SKU → class → department) |
-| `customerDim` + `segmentDim` | **Who** bought and **segment** (consumer, B2B, etc.) |
-| `geographyDim` + city / state / region / country | **Where** demand and margin show up |
-
-**Literally, no**—the files are a **small, generic teaching star schema** (same family as common “superstore” samples: sample order IDs, limited rows). Real Wayfair would have **many more** entities (suppliers, carriers, returns, web events, inventory positions, etc.) and different naming. For your **solutions-engineering story**, you are allowed to say: *“We use this schema as a **proxy** for order-line revenue analytics at a Wayfair-class retailer.”*
+Suggested first pass: **`ROLE_AND_SCOPE` → skim `EXPLORATION` → `workshops/03_PROBLEM_AND_KPIS` → `workshops/06_ML_HYPOTHESES_AND_EXPERIMENTS` → `docs/CLOUD_ARCHITECTURE` → `docs/PITCH_DECK`.**
 
 ---
 
-## What *you* do as the Solutions Engineer (pre-sales + post-sales)
+## Headline findings (so you know what the pitch is actually selling)
 
-Titles vary (**Solutions Engineer**, **Solutions Architect**, **Cloud Architect**). For **this project**, you cover both sides of the deal:
+Produced from the CSVs in this repo by [`scripts/profile_dataset.py`](scripts/profile_dataset.py) and [`scripts/ds_profile.py`](scripts/ds_profile.py) — re-runnable any time.
 
-**Pre-sales (before they commit)**  
-1. **Discovery** — What breaks today (trust, speed, cost, skills)? What does “good” look like in 6–12 months?  
-2. **Business → architecture** — Map “trusted revenue by geo and ship mode” to **landing**, **ETL**, **MySQL pilot**, **IAM**, **network**, **backup**, **monitoring**.  
-3. **Design & evidence** — Diagrams, written proposal, **risks/mitigations**, optional **workshop / PoC** using this **star schema** (`factSales` + dims, time via **`orderDim`**).  
-4. **Work with sales** — They own the relationship; you own **technical credibility** and **feasibility**.  
-5. **Honest differentiation** — Why *your* cloud fits **batch analytics**, **MySQL constraint**, and a **path to a warehouse**—without hand-waving.
-
-**Post-sales (after they sign—or in your story, “implementation phase”)**  
-6. **Validate the build** — Does what they built match **data lineage** from sources → staging → **`factSales`** / dims?  
-7. **Cutover & hygiene** — Checklists for **migration weekend**, **rollback**, **smoke tests** (e.g. monthly revenue vs legacy).  
-8. **Operate** — **Runbooks**, on-call **escalation path**, **alerting** on ETL failures and **SLA** misses.  
-9. **Adoption** — Office hours, **office of the CIO**-style Q&A, **BI** connection patterns.  
-10. **Expand** — When to add **aggregate facts**, **partitioning**, or move heavy queries to a **warehouse**.
-
-**How you’re judged:** clarity, accuracy, and whether the customer (or grader) **trusts** the plan before and **after** go-live.
-
-**Technical anchor:** One **fact** (`factSales`) + **dimensions**; **time series** = join **`ORDER_KEY`** → **`orderDim`**.
+- **West earns 42% of revenue and 56% of profit; Central earns 17% of revenue but only 2.6% of profit.**
+- **Discount cliff at 20%**: below 20% discount, 0.6% of lines lose money; at ≥30% discount, 96.3% of lines lose money. 70.7% of *all* negative-profit lines come from the ≥30% band.
+- **Growth is real**: +11.5% → +25.6% → +18.4% YoY sales across 2014–2017.
+- **Seasonality is a 6.9× peak/trough ratio** (Nov peak, Feb trough) — monthly forecasting is viable.
+- **19% of customers have negative lifetime profit** — a concrete, model-able segment.
 
 ---
 
-## [A] — Worked answers
+## Documentation map
 
-### 1) Understand all the dimension tables
-
-Dimensions describe **who / what / where / when / how**; facts hold **numeric measures** at a chosen **grain**.
-
-| File | Role | Approx. rows (data) | Keys / notes |
-|------|------|---------------------|--------------|
-| `categoryDim.csv` | Product category | 3 | Category hierarchy top |
-| `subCategoryDim.csv` | Subcategory | 17 | Links toward product |
-| `productDim.csv` | Product | ~1,894 | `PRODUCT_ID`, names, `SUBCATEGORY_ID` |
-| `customerDim.csv` | Customer | ~793 | `CUSTOMER_KEY` — treat as **PII-sensitive** in design |
-| `segmentDim.csv` | Customer segment | 3 | e.g. Consumer / Corporate |
-| `geographyDim.csv` | Geo roll-up | ~632 | Links city → state → region |
-| `cityDim.csv` | City | ~604 | City attributes |
-| `stateDim.csv` | State | ~49 | State / region link |
-| `countryDim.csv` | Country | 1 | Country roll-up |
-| `regionDim.csv` | Region | 4 | Region labels |
-| `orderDim.csv` | Order header | ~5,009 | **`ORDER_DATE`**, **`SHIP_DATE`**, `SHIPMODE_ID` — **time** lives here |
-| `shipModeDim.csv` | Ship mode | 4 | How order shipped |
-
-**Join picture (logical):**  
-`factSales` → `ORDER_KEY` → `orderDim` (dates), `CUSTOMER_KEY` → `customerDim`, `PRODUCT_KEY` → `productDim`, `GEOGRAPHY_KEY` → `geographyDim`, etc.
+| Document | What it is for |
+|----------|----------------|
+| [`ROLE_AND_SCOPE.md`](ROLE_AND_SCOPE.md) | Canonical role & scope — who you are, who the customer is, pre/post-sales, no ambiguity |
+| [`EXPLORATION.md`](EXPLORATION.md) | Discovery notes, business scenarios (migration + engagement), GCP service anchors, data/SQL reference |
+| [`STEP_BY_STEP.md`](STEP_BY_STEP.md) | Lab steps — Docker → clean/load → run SQL |
+| [`workshops/`](workshops/) | Week-2 BA + DS workshop sequence (briefs → findings → signed-off artifacts) |
+| [`docs/CLOUD_ARCHITECTURE.md`](docs/CLOUD_ARCHITECTURE.md) | Full GCP reference architecture with traceability to workshops |
+| [`docs/PITCH_DECK.md`](docs/PITCH_DECK.md) | 12-slide pre-sales narrative for the Director of Analytics |
+| [`GITHUB_SETUP.md`](GITHUB_SETUP.md) | Original repo-creation notes |
+| [`Questions`](Questions) | Original brainstorm |
 
 ---
 
-### 2) Fact table — `factSales` and scale
+## Code / SQL map
 
-**Grain (one row per):** line-level sale (each row is a sale line tied to an order, customer, product, geography).
+### Profiling (Python, pandas, no other deps)
+- [`scripts/profile_dataset.py`](scripts/profile_dataset.py) — BA-flavored profile; writes `workshops/profile_output.json`.
+- [`scripts/ds_profile.py`](scripts/ds_profile.py) — DS-flavored profile (seasonality, discount cliff, Pareto, RFM, outliers); writes `workshops/ds_profile_output.json`.
+- [`scripts/clean_and_build_fact.py`](scripts/clean_and_build_fact.py) — CSV clean pass → `data/clean/`.
+- [`scripts/load_mysql.py`](scripts/load_mysql.py) — loads cleaned CSVs into local Docker MySQL.
 
-**Columns (from file):** `SALES_KEY`, `ORDER_KEY`, `CUSTOMER_KEY`, `PRODUCT_KEY`, `GEOGRAPHY_KEY`, `SALES`, `QUANTITY`, `DISCOUNT`, `PROFIT`.
+### SQL — pilot (Cloud SQL for MySQL)
+- [`sql/01_schema_mysql.sql`](sql/01_schema_mysql.sql) — star schema DDL.
+- [`sql/02_enriched_fact_view.sql`](sql/02_enriched_fact_view.sql) — enriched line-level view.
+- [`sql/03_aggregate_monthly_region.sql`](sql/03_aggregate_monthly_region.sql) — primary-KPI aggregate.
+- [`sql/04_aggregate_monthly_category.sql`](sql/04_aggregate_monthly_category.sql) — powers top-5 concentration KPI + guardrail.
+- [`sql/05_aggregate_monthly_customer_segment.sql`](sql/05_aggregate_monthly_customer_segment.sql) — segment-level view.
+- [`sql/06_guardrail_neg_profit_lines.sql`](sql/06_guardrail_neg_profit_lines.sql) — weekly guardrail views (total, by sub-category, by region).
+- [`sql/07_discount_cliff_rule.sql`](sql/07_discount_cliff_rule.sql) — E2 single-rule baseline (what the ML classifier must beat).
+- [`sql/examples/`](sql/examples/) — simple query examples.
 
-**Scale (this extract):** ~**23,502** fact rows; ~**5,009** orders. Small enough for MySQL on a tiny VM for **dev/pilot**; still big enough to practice **aggregations** and **indexing**.
+### SQL — BigQuery ML (Phase-1 DS experiments)
+- [`sql/bqml/01_forecast_arima_plus.sql`](sql/bqml/01_forecast_arima_plus.sql) — E1 monthly revenue forecast per region.
+- [`sql/bqml/02_classifier_boosted_tree.sql`](sql/bqml/02_classifier_boosted_tree.sql) — E2 line-level loss classifier.
+- [`sql/bqml/03_customer_loss_flag.sql`](sql/bqml/03_customer_loss_flag.sql) — E3 forward-looking customer loss flag.
 
-**Per day / per month analysis:**  
-There is **no order date on the fact row**—join `factSales.ORDER_KEY` → `orderDim.ORDER_KEY` and use `ORDER_DATE` (or `SHIP_DATE` for fulfillment analytics). Group by `DATE_FORMAT(ORDER_DATE,'%Y-%m')` or by day for daily series.
-
-**Aggregate fact tables (examples you can propose):**
-
-| Aggregate | Grain | Measures (examples) |
-|-----------|--------|---------------------|
-| `fact_sales_monthly_geo` | Month × geography | `SUM(SALES)`, `SUM(PROFIT)`, `SUM(QUANTITY)` |
-| `fact_sales_monthly_product` | Month × product (or category) | Same |
-| `fact_sales_daily_region` | Day × region | Same, for dashboards |
-
-**Why aggregates:** faster dashboards, smaller scans, clearer **semantic layer** for BI—classic warehouse pattern.
-
----
-
-### 3) Tiniest VM + MySQL — what to say in your design
-
-**Why MySQL fits the assignment:** cheap, ubiquitous, easy hiring/ops, fine for **pilot** volumes and star-schema SQL.
-
-**Risks at small scale:** heavy **ad hoc** scans on raw fact without aggregates; **backup/HA** minimal on one VM; **concurrent BI users** can saturate CPU/IOPS.
-
-**Engineering moves that still “count” on small MySQL:**
-
-- Primary keys on dims; **indexes** on all fact FKs + consider monthly **summary tables**  
-- **Batch ETL** (nightly) vs streaming for pilot  
-- **No PII in logs**; least-privilege DB users for BI vs ETL  
-- **Exit ramp:** land files in **object storage**, ETL to **columnar warehouse** when latency or concurrency hurts
-
-**Rough sizing (order of magnitude, not a quote):** ~23k fact rows + low thousands of dim rows → **fits comfortably** in a **1–2 vCPU, 2–4 GB RAM** MySQL for lab/pilot if queries are bounded (aggregates + indexes).
+### Lab
+- [`docker-compose.yml`](docker-compose.yml) — local MySQL 8 on port 3307.
+- [`requirements.txt`](requirements.txt) — pip deps for the clean + load scripts.
 
 ---
 
-## [B] — AWS vs Google: how to pick (and a default for your story)
-
-Use the same criteria a buyer uses: **team skills, data stack, BI tool, partner ecosystem, pricing model, region/compliance**.
-
-| Criterion | AWS (angle) | Google Cloud (angle) |
-|-----------|-------------|----------------------|
-| **Warehouse / analytics SQL** | Redshift, Athena + S3; Glue ETL | BigQuery (serverless SQL at scale) |
-| **Operational MySQL (pilot)** | Amazon RDS MySQL | Cloud SQL for MySQL |
-| **Object landing zone** | S3 | Cloud Storage |
-| **ETL / orchestration** | Glue, MWAA (Airflow), Step Functions | Dataflow, Cloud Composer, Workflows |
-| **BI** | QuickSight; or Tableau/Looker elsewhere | Looker / Looker Studio + BigQuery |
-| **Narrative for *your* assignment** | Strong if you want “data lake + RDS pilot → Redshift later” | Strong if you want “GCS + Cloud SQL pilot → BigQuery marts” |
-
-**Suggestion for your independent study:** Pick **one** cloud and write the **whole** architecture consistently. **Google** is slightly easier to tell a clean “MySQL pilot → BigQuery” story; **AWS** is slightly easier if you want maximum service breadth and “S3 as system of record.” Either is defensible if you document tradeoffs.
-
----
-
-## Cursor as “client” + A/B testing (practical)
-
-**You** = Solutions Engineer. **Cursor** = the customer.
-
-**Client mode — system prompt idea (paste in chat):**  
-“You are the **Director of Data Platform** (not the solutions engineer) at a large home-goods e-commerce company, Wayfair-scale. I am the **Solutions Engineer** from [AWS/Google/Azure] presenting a design. Push back on my architecture. Ask for proof: backup, security, cost, and what happens **after** go-live. Only accept a **phased plan** with a **90-day pilot** and clear **post-sales** handoff.”
-
-**A/B two designs:**  
-- **A:** MySQL-only pilot on a single VM; batch ETL from CSV/S3 analog.  
-- **B:** Same pilot + **one** aggregate mart + **object storage** landing.  
-
-Ask the agent which fails first under load and **why**.
-
----
-
-## Link library (open or attach in your write-up)
-
-**Star schema / modeling**
-
-- [Kimball dimensional modeling](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/books/data-warehouse-dw-toolkit/) (conceptual reference; book hub)  
-- [Star schema vs snowflake (Microsoft Learn)](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)  
-
-**MySQL on cloud (pilot DB)**
-
-- [Amazon RDS for MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_MySQL.html)  
-- [Cloud SQL for MySQL (Google)](https://cloud.google.com/sql/docs/mysql)  
-
-**ETL / data integration (overview)**
-
-- [AWS Glue](https://docs.aws.amazon.com/glue/)  
-- [Google Cloud Dataflow](https://cloud.google.com/dataflow/docs)  
-
-**Warehouses (when you outgrow tiny MySQL)**
-
-- [Amazon Redshift](https://docs.aws.amazon.com/redshift/)  
-- [BigQuery documentation](https://cloud.google.com/bigquery/docs)  
-- [Athena + S3](https://docs.aws.amazon.com/athena/)  
-
-**Security / well-architected**
-
-- [AWS Well-Architected — Security pillar](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html)  
-- [Google Cloud security foundations](https://cloud.google.com/architecture/security-foundations)  
-
-**Cost**
-
-- [AWS Pricing Calculator](https://calculator.aws/)  
-- [Google Cloud Pricing Calculator](https://cloud.google.com/products/calculator)  
-
----
-
-## Data cleaning & fact table
-
-**Source CSVs** in this folder are treated as **raw** extracts. The cleaning script validates foreign keys, normalizes dates on `orderDim`, strips whitespace, drops duplicate `SALES_KEY` rows if any, and writes **clean** copies.
+## Quick start
 
 ```bash
-cd independent-study   # or full path to this folder
-python3 scripts/clean_and_build_fact.py
+# 1. Clone
+git clone https://github.com/anushb1/wayfair-independent-study.git
+cd wayfair-independent-study
+
+# 2. Set up Python and profile the data
+python3 -m venv .venv
+.venv/bin/pip install pandas numpy
+.venv/bin/python scripts/profile_dataset.py   # → workshops/profile_output.json
+.venv/bin/python scripts/ds_profile.py        # → workshops/ds_profile_output.json
+
+# 3. (Optional) spin up local MySQL and load the star schema
+docker compose up -d
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/clean_and_build_fact.py
+.venv/bin/python scripts/load_mysql.py
+mysql -h 127.0.0.1 -P 3307 -u root -p < sql/01_schema_mysql.sql
+# then load aggregates: sql/02..07
 ```
-
-| Output | Purpose |
-|--------|--------|
-| `data/clean/*.csv` | Cleaned dimensions + **`fact_sales.csv`** (validated line-level fact) |
-| `data/reports/clean_report.json` | Row counts and validation stats |
-
-**MySQL star schema & enriched analytics view**
-
-| File | Purpose |
-|------|--------|
-| `sql/01_schema_mysql.sql` | `CREATE TABLE` for all dimensions + **`fact_sales`** (PK/FK + indexes) |
-| `sql/02_enriched_fact_view.sql` | **`v_fact_sales_enriched`** — joins fact to order, customer, product, geo hierarchy, ship mode |
-
-Load order: dimensions first (respecting FK order in `01_schema_mysql.sql`), then `fact_sales`, then create the view. Use `LOAD DATA LOCAL INFILE` or any ETL tool pointing at `data/clean/`.
-
----
-
-## Files in this folder
-
-| File / path | Purpose |
-|-------------|--------|
-| `Questions` | Original assignment notes |
-| `*.csv` | Raw dimension + fact extracts |
-| `0. erd.png` | ERD diagram (if present) |
-| `scripts/clean_and_build_fact.py` | Clean data + build **`fact_sales.csv`** |
-| `data/clean/` | Cleaned CSVs (regenerate with script) |
-| `sql/` | MySQL DDL + enriched view |
-| `GITHUB_SETUP.md` | Create repo & `git push` steps |
-| `README.md` | This guide |
-
----
-
-## Next steps (for you)
-
-1. Push this folder to its **own** GitHub repo — follow **`GITHUB_SETUP.md`**.  
-2. Run **`python3 scripts/clean_and_build_fact.py`** after updating raw CSVs.  
-3. Load **`data/clean/`** into **RDS** or **Cloud SQL** using **`sql/01_schema_mysql.sql`**, then **`02_enriched_fact_view.sql`**.  
-4. Paste **scenario + [A] / [B]** into your design doc or extend this README.
-
-If you tell me **AWS or Google** as your final choice, a follow-up doc can be a **single end-to-end reference diagram** in text (VPC / network, ETL, MySQL, future warehouse) aligned to this dataset only.

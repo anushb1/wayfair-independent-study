@@ -1,0 +1,115 @@
+{
+  "fact_rows": 23502,
+  "fact_distinct_orders": 5009,
+  "fact_distinct_customers": 793,
+  "fact_distinct_products": 1894,
+  "sales_min": 0.44,
+  "sales_median": 56.695,
+  "sales_max": 22638.48,
+  "sales_sum": 5533956.67,
+  "sales_nonpositive": 0,
+  "discount_histogram": {
+    "0": 11124,
+    "0\u20130.1": 300,
+    "0.1\u20130.2": 8980,
+    "0.2\u20130.3": 516,
+    "0.3\u20130.4": 621,
+    "0.4\u20130.5": 119,
+    "0.5\u20130.6": 353,
+    "0.6\u20130.7": 748,
+    "0.7\u20130.8": 741,
+    "0.8\u20130.9": 0,
+    "0.9\u20131.0": 0
+  },
+  "discount_max": 0.8,
+  "profit_neg_pct": 17.95,
+  "profit_sum": 700676.74,
+  "profit_min": -6599.98,
+  "profit_max": 8399.98,
+  "products_with_unstable_unit_price_pct": 3.38,
+  "order_date_min": "2014-01-03",
+  "order_date_max": "2017-12-30",
+  "orders_per_month_min": 28,
+  "orders_per_month_mean": 104.4,
+  "orders_per_month_max": 261,
+  "ship_lead_median_by_mode": {
+    "First Class": 2.0,
+    "Same Day": 0.0,
+    "Second Class": 3.0,
+    "Standard Class": 5.0
+  },
+  "ship_mode_mix_pct": {
+    "Standard Class": 59.8,
+    "Second Class": 19.2,
+    "First Class": 15.7,
+    "Same Day": 5.3
+  },
+  "customers_per_segment": {
+    "Consumer": 409,
+    "Corporate": 236,
+    "Home Office": 148
+  },
+  "customers_1_order_pct": 1.51,
+  "customers_2_orders_pct": 4.29,
+  "customers_3plus_orders_pct": 94.2,
+  "orders_per_customer_median": 6.0,
+  "orders_per_customer_max": 17,
+  "customer_pii_columns": [
+    "CUSTOMER_NAME"
+  ],
+  "products_per_sub_min": 13,
+  "products_per_sub_max": 284,
+  "subcats_per_cat": {
+    "Furniture": 4,
+    "Office Supplies": 9,
+    "Technology": 4
+  },
+  "top5_subcat_by_sales": {
+    "Phones": 859810.94,
+    "Chairs": 747375.13,
+    "Storage": 501499.64,
+    "Accessories": 479560.79,
+    "Binders": 461841.76
+  },
+  "top5_subcat_by_profit": {
+    "Accessories": 124658.14,
+    "Copiers": 123169.19,
+    "Phones": 98849.92,
+    "Paper": 84658.49,
+    "Binders": 57276.78
+  },
+  "negative_profit_subcategories": {
+    "Tables": -33771.49,
+    "Bookcases": -10033.7,
+    "Supplies": -2834.59
+  },
+  "regions_present": [
+    "Central",
+    "East",
+    "South",
+    "West"
+  ],
+  "states_covered": 49,
+  "cities_covered": 531,
+  "sales_by_region": {
+    "West": 2324974.84,
+    "East": 1850967.14,
+    "Central": 935375.24,
+    "South": 422639.45
+  },
+  "top_region_sales_pct": 42.0,
+  "profit_by_region": {
+    "West": 395519.72,
+    "East": 240792.77,
+    "South": 46452.47,
+    "Central": 17911.78
+  },
+  "orphan_order_key": 0,
+  "orphan_customer_key": 0,
+  "orphan_product_key": 0,
+  "orphan_geography_key": 0,
+  "duplicate_sales_key": 0,
+  "profit_margin_overall_pct": 12.66,
+  "profit_per_order_median": 29.34,
+  "profit_per_order_neg_pct": 20.4
+}

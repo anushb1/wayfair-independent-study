@@ -1,0 +1,313 @@
+{
+  "monthly_series": {
+    "months_observed": 48,
+    "sales_min_month": [
+      "2014-02",
+      6684.45
+    ],
+    "sales_max_month": [
+      "2016-12",
+      254035.15
+    ],
+    "sales_by_month_sample": {
+      "2014-01": 21220.03,
+      "2014-02": 6684.45,
+      "2014-03": 88676.9,
+      "2014-04": 54452.18,
+      "2014-05": 51866.62,
+      "2014-06": 78503.31,
+      "2014-07": 83084.82,
+      "2014-08": 63594.66,
+      "2014-09": 193398.53,
+      "2014-10": 61947.44,
+      "2014-11": 196368.85,
+      "2014-12": 169925.37,
+      "2015-01": 53478.53,
+      "2015-02": 21369.24,
+      "2015-03": 98619.69,
+      "2015-04": 77107.7,
+      "2015-05": 83502.94,
+      "2015-06": 54410.88,
+      "2015-07": 74645.01,
+      "2015-08": 93440.49,
+      "2015-09": 174612.82,
+      "2015-10": 72819.37,
+      "2015-11": 187167.66,
+      "2015-12": 201694.42,
+      "2016-01": 31204.0,
+      "2016-02": 41467.59,
+      "2016-03": 140825.22,
+      "2016-04": 87739.73,
+      "2016-05": 140910.75,
+      "2016-06": 103948.46,
+      "2016-07": 86688.3,
+      "2016-08": 97449.48,
+      "2016-09": 190803.77,
+      "2016-10": 96392.09,
+      "2016-11": 226434.99,
+      "2016-12": 254035.15,
+      "2017-01": 84529.29,
+      "2017-02": 55336.27,
+      "2017-03": 161556.76,
+      "2017-04": 74158.37,
+      "2017-05": 97841.79,
+      "2017-06": 143488.75,
+      "2017-07": 121838.55,
+      "2017-08": 137835.61,
+      "2017-09": 253962.65,
+      "2017-10": 206127.76,
+      "2017-11": 252991.24,
+      "2017-12": 183798.19
+    }
+  },
+  "yearly": {
+    "2014": {
+      "sales": 1069723.16,
+      "profit": 111609.18,
+      "sales_yoy_pct": null,
+      "profit_yoy_pct": null
+    },
+    "2015": {
+      "sales": 1192868.75,
+      "profit": 168126.16,
+      "sales_yoy_pct": 11.51,
+      "profit_yoy_pct": 50.64
+    },
+    "2016": {
+      "sales": 1497899.53,
+      "profit": 186801.14,
+      "sales_yoy_pct": 25.57,
+      "profit_yoy_pct": 11.11
+    },
+    "2017": {
+      "sales": 1773465.23,
+      "profit": 234140.26,
+      "sales_yoy_pct": 18.4,
+      "profit_yoy_pct": 25.34
+    }
+  },
+  "month_of_year_seasonality_index": {
+    "1": 41.3,
+    "2": 27.1,
+    "3": 106.2,
+    "4": 63.6,
+    "5": 81.1,
+    "6": 82.5,
+    "7": 79.4,
+    "8": 85.1,
+    "9": 176.2,
+    "10": 94.8,
+    "11": 187.1,
+    "12": 175.5
+  },
+  "seasonality_peak_month": 11,
+  "seasonality_trough_month": 2,
+  "seasonality_peak_vs_trough_ratio": 6.91,
+  "day_of_week_sales": {
+    "Mon": 980529.65,
+    "Tue": 675362.05,
+    "Wed": 206347.5,
+    "Thu": 822915.06,
+    "Fri": 1001226.42,
+    "Sat": 872455.71,
+    "Sun": 975120.28
+  },
+  "discount_band_effect": [
+    {
+      "DISCOUNT": "0",
+      "lines": 11124,
+      "sales": 2303824.69,
+      "profit": 672023.71,
+      "avg_qty": 3.8,
+      "pct_neg_profit": 0.0,
+      "margin_pct": 29.17
+    },
+    {
+      "DISCOUNT": "0-10",
+      "lines": 300,
+      "sales": 186586.9,
+      "profit": 30247.8,
+      "avg_qty": 4.18,
+      "pct_neg_profit": 5.33,
+      "margin_pct": 16.21
+    },
+    {
+      "DISCOUNT": "10-20",
+      "lines": 8980,
+      "sales": 2247866.12,
+      "profit": 273378.19,
+      "avg_qty": 3.77,
+      "pct_neg_profit": 13.57,
+      "margin_pct": 12.16
+    },
+    {
+      "DISCOUNT": "20-30",
+      "lines": 516,
+      "sales": 228830.72,
+      "profit": -24045.38,
+      "avg_qty": 3.77,
+      "pct_neg_profit": 92.05,
+      "margin_pct": -10.51
+    },
+    {
+      "DISCOUNT": "30-50",
+      "lines": 740,
+      "sales": 437567.26,
+      "profit": -93221.64,
+      "avg_qty": 3.83,
+      "pct_neg_profit": 90.14,
+      "margin_pct": -21.3
+    },
+    {
+      "DISCOUNT": "50-70",
+      "lines": 1101,
+      "sales": 84256.19,
+      "profit": -77258.42,
+      "avg_qty": 3.64,
+      "pct_neg_profit": 100.0,
+      "margin_pct": -91.69
+    },
+    {
+      "DISCOUNT": "70+",
+      "lines": 741,
+      "sales": 45024.79,
+      "profit": -80447.52,
+      "avg_qty": 3.89,
+      "pct_neg_profit": 100.0,
+      "margin_pct": -178.67
+    }
+  ],
+  "profit_on_discount_ols_slope_per_10pct": -22.67,
+  "profit_on_discount_intercept": 64.55,
+  "correlation_matrix": {
+    "SALES": {
+      "SALES": 1.0,
+      "QUANTITY": 0.215,
+      "DISCOUNT": -0.016,
+      "PROFIT": 0.545,
+      "LEAD_DAYS": -0.021
+    },
+    "QUANTITY": {
+      "SALES": 0.215,
+      "QUANTITY": 1.0,
+      "DISCOUNT": -0.007,
+      "PROFIT": 0.083,
+      "LEAD_DAYS": 0.021
+    },
+    "DISCOUNT": {
+      "SALES": -0.016,
+      "QUANTITY": -0.007,
+      "DISCOUNT": 1.0,
+      "PROFIT": -0.216,
+      "LEAD_DAYS": 0.006
+    },
+    "PROFIT": {
+      "SALES": 0.545,
+      "QUANTITY": 0.083,
+      "DISCOUNT": -0.216,
+      "PROFIT": 1.0,
+      "LEAD_DAYS": -0.016
+    },
+    "LEAD_DAYS": {
+      "SALES": -0.021,
+      "QUANTITY": 0.021,
+      "DISCOUNT": 0.006,
+      "PROFIT": -0.016,
+      "LEAD_DAYS": 1.0
+    }
+  },
+  "basket": {
+    "subcats_per_order_mean": 1.83,
+    "subcats_per_order_median": 1,
+    "subcats_per_order_max": 10,
+    "orders_with_1_subcat_pct": 53.16,
+    "orders_with_3plus_subcats_pct": 21.16,
+    "cats_per_order_mean": 1.41,
+    "orders_touching_all_3_categories_pct": 6.47,
+    "lines_per_order_mean": 4.69,
+    "lines_per_order_max": 60
+  },
+  "customer_pareto": {
+    "n_customers": 793,
+    "top_10pct_share_of_sales": 36.02,
+    "top_20pct_share_of_sales": 53.73,
+    "top_10pct_share_of_profit": 60.62,
+    "customers_with_negative_lifetime_profit": 151,
+    "customers_with_negative_lifetime_profit_pct": 19.04
+  },
+  "rfm_summary": {
+    "recency_days_p25_p50_p75": [
+      30,
+      75,
+      183
+    ],
+    "frequency_orders_p25_p50_p75": [
+      5,
+      6,
+      8
+    ],
+    "monetary_sales_p25_p50_p75": [
+      2232.79,
+      4640.52,
+      8521.07
+    ]
+  },
+  "product_pareto": {
+    "n_products": 1894,
+    "n_products_for_80pct_sales": 396,
+    "pct_products_for_80pct_sales": 20.9,
+    "top_10_products_share_of_sales": 10.59
+  },
+  "neg_profit_rate_by_subcategory_top": {
+    "Tables": 62.53,
+    "Bookcases": 49.02,
+    "Chairs": 40.87,
+    "Binders": 35.44,
+    "Machines": 29.01,
+    "Furnishings": 18.03,
+    "Phones": 17.09,
+    "Appliances": 16.65,
+    "Storage": 16.37,
+    "Supplies": 14.88
+  },
+  "neg_profit_rate_by_region": {
+    "Central": 37.68,
+    "East": 19.82,
+    "South": 17.5,
+    "West": 6.65
+  },
+  "neg_profit_rate_by_shipmode": {
+    "Standard Class": 18.78,
+    "First Class": 17.23,
+    "Same Day": 16.39,
+    "Second Class": 16.39
+  },
+  "neg_profit_rate_by_segment": {
+    "Consumer": 18.5,
+    "Corporate": 17.37,
+    "Home Office": 17.31
+  },
+  "neg_profit_rate_by_discount_band": {
+    "0": 0.0,
+    "0-10": 5.33,
+    "10-20": 13.57,
+    "20-30": 92.05,
+    "30-50": 90.14,
+    "50-70": 100.0,
+    "70+": 100.0
+  },
+  "share_of_neg_profit_explained_by_discount_ge_30pct": 70.73,
+  "neg_profit_rate_when_discount_ge_30pct": 96.32,
+  "neg_profit_rate_when_discount_lt_20pct": 0.56,
+  "ship_lead_anomalies": {
+    "negative_lead_days_count": 0,
+    "standard_class_over_7_days_count": 0,
+    "same_day_with_lead_gt_0_count": 12
+  },
+  "sales_line_outliers": {
+    "p01": 2.31,
+    "p99": 2625.12,
+    "share_of_sales_from_top_1pct_lines": 18.63,
+    "top_1pct_line_count": 236
+  }
+}
