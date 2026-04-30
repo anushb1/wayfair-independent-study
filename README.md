@@ -14,8 +14,9 @@ A **Google Cloud Solutions Engineer** independent study: take a retail **star-sc
 4. **Week-2 DS workshop** (parallel track) — [`workshops/04_DS_WORKSHOP_BRIEF.md`](workshops/04_DS_WORKSHOP_BRIEF.md) → [`workshops/05_DS_WORKSHOP_FINDINGS.md`](workshops/05_DS_WORKSHOP_FINDINGS.md) → committed [`workshops/06_ML_HYPOTHESES_AND_EXPERIMENTS.md`](workshops/06_ML_HYPOTHESES_AND_EXPERIMENTS.md).
 5. **GCP reference architecture** — [`docs/CLOUD_ARCHITECTURE.md`](docs/CLOUD_ARCHITECTURE.md): Cloud SQL pilot + BigQuery/BQML analytics, with every design choice traced back to a workshop finding.
 6. **Pitch** — [`docs/PITCH_DECK.md`](docs/PITCH_DECK.md): 12-slide narrative for the Director of Analytics.
+7. **First-pitch one-pager** — [`docs/ONE_PAGER.md`](docs/ONE_PAGER.md): CFO-readable, dollar-led summary that travels through the customer's org without you. See [`docs/assets/ONE_PAGER.png`](docs/assets/ONE_PAGER.png) for the visual.
 
-Suggested first pass: **`ROLE_AND_SCOPE` → skim `EXPLORATION` → `workshops/03_PROBLEM_AND_KPIS` → `workshops/06_ML_HYPOTHESES_AND_EXPERIMENTS` → `docs/CLOUD_ARCHITECTURE` → `docs/PITCH_DECK`.**
+Suggested first pass: **`ROLE_AND_SCOPE` → skim `EXPLORATION` → `workshops/03_PROBLEM_AND_KPIS` → `workshops/06_ML_HYPOTHESES_AND_EXPERIMENTS` → `docs/CLOUD_ARCHITECTURE` → `docs/PITCH_DECK` → `docs/ONE_PAGER`.**
 
 ---
 
@@ -41,6 +42,7 @@ Produced from the CSVs in this repo by [`scripts/profile_dataset.py`](scripts/pr
 | [`workshops/`](workshops/) | Week-2 BA + DS workshop sequence (briefs → findings → signed-off artifacts) |
 | [`docs/CLOUD_ARCHITECTURE.md`](docs/CLOUD_ARCHITECTURE.md) | Full GCP reference architecture with traceability to workshops |
 | [`docs/PITCH_DECK.md`](docs/PITCH_DECK.md) | 12-slide pre-sales narrative for the Director of Analytics |
+| [`docs/ONE_PAGER.md`](docs/ONE_PAGER.md) | First-pitch one-pager — CFO-readable, dollar-led, leave-behind from the intro meeting (rendered: [`docs/assets/ONE_PAGER.png`](docs/assets/ONE_PAGER.png)) |
 | [`GITHUB_SETUP.md`](GITHUB_SETUP.md) | Original repo-creation notes |
 | [`Questions`](Questions) | Original brainstorm |
 
